@@ -39,14 +39,15 @@ their author(s) have been provided above the used code.
 @keyframes shadow-pop{
   0%{
     box-shadow:0 2px 4px rgba(45, 35, 66, 0), 0 2px 2px -2px rgba(45, 35, 66, 0), 0px 0px 0 rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0) inset,  inset 0 2px 4px rgba(0,0,0,0.4), 0 1px 0px rgba(255,255,255,0.7);
+   
   }
   50%{
     box-shadow:0 2px 4px rgba(45, 35, 66, 0), 0 2px 2px -2px rgba(45, 35, 66, 0), 0px 0px 0 rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0) inset,  inset 0 2px 4px rgba(0,0,0,0), 0 1px 0px rgba(255,255,255,0);
-    background-color:  light-dark(rgba(255,255,255,0.4), rgba(0, 0, 0, 0.15));
+    
   }
   100%{
     box-shadow:0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0px -3px 0px 0px rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0.6) inset, inset 0 2px 4px rgba(0,0,0,0), 0 1px 0px rgba(255,255,255,0);
-    background-color:  light-dark(rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3));
+    
   }
 }
 
@@ -512,7 +513,7 @@ tab-group[split-view-group="true"]{
     margin-top: 3px!important;
   }
   &:hover{
-    &:not([selected],[multiselected = "true"]){
+    &:not([selected],[multiselected = "true"],:active){
       .tab-background{
         background-color: light-dark(  rgba(255,255,255,0.3), rgba(0, 0, 0, 0.1)) !important;
         margin-top: 1px!important;
@@ -558,9 +559,12 @@ tab-group[split-view-group="true"]{
   }*/
 }
 .tabbrowser-tab:is([selected],[multiselected = "true"]){
+  .tab-background{
+    background-color:  light-dark(rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3)) !important;
+  }
   &:not(:active){
     --tab-selected-shadow: 0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0 0px 0 rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0.6) inset;
-    --tab-selected-bgcolor: light-dark(  rgba(255,255,255,0.3), rgba(0, 0, 0, 0.1));
+    --tab-selected-bgcolor: light-dark(  rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3));
     .tab-background{
       /*box-shadow: 0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0 -3px 0 rgba(0, 0, 0, 0.2) inset,  inset 0 2px 4px rgba(0,0,0,0), 0 2px 0px rgba(255,255,255,0)inset !important;
       transition: all 2s!important;*/
@@ -569,7 +573,8 @@ tab-group[split-view-group="true"]{
       position: relative;
       justify-content: center;
       display: inline-flex;
-      transition: opacity .125s, margin-top .125s .075s ease-in-out, height .125s .075s ease-in-out!important;
+      background-color:  light-dark(rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3));
+      transition: opacity .125s, margin-top .125s .075s ease-in-out, height .125s .075s ease-in-out,background-color .25s ease-in-out !important;
       animation: shadow-pop .25s forwards ease !important;
       height: 38px;
       margin-top: 1px!important;
@@ -581,6 +586,7 @@ tab-group[split-view-group="true"]{
   }
 }
 .tabbrowser-tab:active{
+  --tab-selected-bgcolor:  light-dark(rgba(255,255,255,0.7), rgba(0, 0, 0, 0.3));
   &:not(:has(.close-icon:hover,.reset-icon:hover)){
     &:not(:has(.tab-icon-overlay:hover)){
       .tab-stack {
@@ -598,15 +604,15 @@ tab-group[split-view-group="true"]{
       .tab-background{
         height: 36px;
         margin-top: 3px!important;
-        backdrop-filter: blur(10px)!important;
-        background: transparent!important;
+        /*backdrop-filter: blur(10px)!important;
+        background: transparent!important;*/
         touch-action: manipulation!important;
         will-change: box-shadow!important;
         position: relative!important;
         justify-content: center!important;
         display: inline-flex!important;
-        background-color:   light-dark(  rgba(255,255,255,0.05), rgba(0,0,0,0.05)) !important;
-        transition: opacity .125s, margin-top .125s ease-in-out, height .125s ease-in-out, background-color .125s!important;
+        background-color:   light-dark(rgba(255,255,255,0.7), rgba(0, 0, 0, 0.3)) !important;
+        transition: opacity .125s, margin-top .125s ease-in-out, height .125s ease-in-out, background-color .25s ease-in-out !important;
         /*box-shadow:  transparent 0 2px 4px,transparent 0 2px 2px -2px,rgba(0, 0, 0, 0.2)  0 0px 0 inset, inset 0 2px 4px rgba(0,0,0,0.4), 0 -1px 0px rgba(255,255,255,0.7)inset!important;*/
         animation: shadow-click .125s forwards ease !important;
       }
@@ -618,10 +624,10 @@ tab-group[split-view-group="true"]{
 /*ESSENTIALS ONLY*/
 
 
-.zen-essentials-container{ 
+.zen-essentials-container{
   .tabbrowser-tab{
     .tab-content:hover{
-      &:not([selected],[multiselected = "true"]){
+      &:not([selected],[multiselected = "true",:active]){
         transform: translateY(-3px)!important;
       }
     }
