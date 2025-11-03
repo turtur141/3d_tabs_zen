@@ -508,46 +508,63 @@ tab-group[split-view-group="true"]{
   .tab-background{
     border-radius: 12px !important;
     position:relative!important;
-    transition: transform .25s ease,background-color .25s ease,box-shadow .25s ease,height .25S ease, margin-top .25s ease !important;
+    transition: all ease !important;
     height: 36px;
     margin-top: 3px!important;
+  }
+  .tab-content{
+    background-color: transparent;
+    border-radius: 12px;
+    margin:2px;
+    margin-top: 3px;
+    box-shadow: 0px 0px 0px 1px rgba(255,255,255,0) inset!important;
+    transition: all ease !important;
+  }
+  .tab-content::before{
+    content: '';
+    position: absolute;
+    border-radius: 12px; 
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.22),1px 1px 0px rgba(255,255,255,0) inset,5px 5px 10px rgba(255,255,255,0) inset !important;   
+    opacity: 0;
+    transition: opacity .45s, box-shadow .25s;
   }
   &:hover{
     &:not([selected],[multiselected = "true"],:active){
       .tab-background{
-        background-color: light-dark(  rgba(255,255,255,0.3), rgba(0, 0, 0, 0.1)) !important;
-        margin-top: 1px!important;
-      }
-      .tab-background{
-        backdrop-filter: blur(10px)!important;
         opacity: 1 !important;
-        box-shadow: 0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0 -3px 0 rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0.6) inset !important;
-        background-color: (255,255,255,0.3);
-        transition: all .25s!important;
-        transition: transform .25s ease,background-color .05s ease, backdrop-filter .05s ease,box-shadow .25s ease,height .25S ease, margin-top .25s ease !important;
-        touch-action: manipulation;
-        will-change: box-shadow,transform;
-        position:static;
-        justify-content: center;
-        display: inline-flex;
-        height: 38px;
-        /*animation: shadow-pop .25s forwards ease!important;*/
+        background-color: light-dark(  rgba(255,255,255,0.2), rgba(255,255,255,0.1)) !important;
+        border-radius:12px 12px 14px 14px!important;
+        transform: translateY(-1px) scale(1.01,1.1);a!important;
+        transition: all .25s ease!important;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2)!important;
       }
       .tab-content{
-        transform: translateY(-2px)!important;
-        transition: transform .25s,opacity .25s!important;
+        background-color: light-dark(  transparent, rgba(0, 0, 0, 0)) !important;
+        transform: translateY(-3px) scale(1.01) !important;
+        transition: all .25s ease!important;
+        box-shadow: 0px 0px 0px 1px rgba(255,255,255,0.1) inset!important;
+      }.tab-content::before{
+        opacity: 1 !important;
+        box-shadow: 5px 10px 4px rgba(0, 0, 0, 0.22),1px 1px 0px rgba(255,255,255,0.3) inset,5px 5px 10px light-dark(rgba(255,255,255,0.5),rgba(255,255,255,0.2)) inset !important;
       }
     }
   }
   &:not(:hover){
     &:not([selected],[multiselected = "true"]){
       .tab-background{
-        transition: transform .25s,background-color .5s  ,box-shadow .25s, height .25s, margin-top .25s!important;
+        transform: translateY(0px) scale(1);
+        transition: all .25s ease, background .5s ease, border .5s ease!important; 
         background-color: light-dark(  rgba(255,255,255,0), rgba(0, 0, 0, 0))  !important;
-        box-shadow: 0 2px 4px rgba(45, 35, 66, 0), 0 2px 2px -2px rgba(45, 35, 66, 0), 0 0px 0 rgba(0, 0, 0, 0.2) inset;
       }
       .tab-content{
-        transition: transform .15s,opacity .25s!important; 
+        transform: translateY(0px) scale(1);
+        border:solid 0px rgba(75,75,75,0);
+        transition: all .25s ease, background .25s ease-in, box-shadow .45s ease-in !important; 
       }
     }
   }
@@ -559,30 +576,27 @@ tab-group[split-view-group="true"]{
   }*/
 }
 .tabbrowser-tab:is([selected],[multiselected = "true"]){
-  .tab-background{
-    background-color:  light-dark(rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3)) !important;
-  }
   &:not(:active){
     --tab-selected-shadow: 0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0 0px 0 rgba(0, 0, 0, 0.2) inset, 0 1px 0 rgba(255, 255, 255, 0.6) inset;
     --tab-selected-bgcolor: light-dark(  rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3));
     .tab-background{
-      /*box-shadow: 0 2px 4px rgba(45, 35, 66, 0.4), 0 2px 2px -2px rgba(45, 35, 66, 0.3), 0 -3px 0 rgba(0, 0, 0, 0.2) inset,  inset 0 2px 4px rgba(0,0,0,0), 0 2px 0px rgba(255,255,255,0)inset !important;
-      transition: all 2s!important;*/
-      touch-action: manipulation;
-      will-change: box-shadow,transform,backgroud-color;
-      position: relative;
-      justify-content: center;
-      display: inline-flex;
-      background-color:  light-dark(rgba(255,255,255,0.8), rgba(0, 0, 0, 0.3));
-      transition: opacity .125s, margin-top .125s .075s ease-in-out, height .125s .075s ease-in-out,background-color .25s ease-in-out !important;
-      animation: shadow-pop .25s forwards ease !important;
-      height: 38px;
-      margin-top: 1px!important;
-    }
-    .tab-content{
-      transform: translateY(-2px)!important;
-      transition: transform .25s, scale .25s  !important;
-    }
+        opacity: 1 !important;
+        background-color: light-dark(  rgba(255,255,255,0.3), rgba(255,255,255,0.1)) !important;
+        border-radius:12px 12px 14px 14px!important;
+        transform: translateY(-1px) scale(1.01,1.1);a!important;
+        transition: all .25s ease!important;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2)!important;
+      }
+      .tab-content{
+        background-color: light-dark(  transparent, rgba(0, 0, 0, 0.2)) !important;
+        transform: translateY(-3px) scale(1.01) !important;
+        transition: all .25s ease!important;
+        box-shadow: 0px 0px 0px 2px light-dark(rgba(255,255,255,0.5),rgba(255,255,255,0.1)) inset!important;
+      }
+      .tab-content::before{
+        opacity: 1 !important;
+        box-shadow: 5px 10px 4px rgba(0, 0, 0, 0.22),1px 1px 0px rgba(255,255,255,0.3) inset,5px 5px 10px light-dark(rgba(255,255,255,0.5),rgba(255,255,255,0.2)) inset !important;
+      }
   }
 }
 .tabbrowser-tab:active{
@@ -595,23 +609,27 @@ tab-group[split-view-group="true"]{
       }
       .tab-content{
         transform: translateY(3px) scale(0.99,0.99)!important;
-        transition: transform .125s,opacity .15s!important; 
+        transition: transform .125s,opacity .15s, all .125s!important; 
+      }
+      .tab-content::before{
+        opacity: 0 !important;
+        box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.22),1px 1px 0px rgba(255,255,255,0) inset,5px 5px 10px light-dark(rgba(255,255,255,0),rgba(255,255,255,0)) inset !important;
+        transition: opacity .25s, box-shadow .15s;
       }
       .tab-label-container{
         transform: translateY(0px)!important;
-        transition: transform .125s,opacity .125s!important; 
+        transition: transform .125s,opacity .125s, all .125s!important; 
       }
       .tab-background{
         height: 36px;
         margin-top: 3px!important;
-        /*backdrop-filter: blur(10px)!important;
-        background: transparent!important;*/
+        backdrop-filter: blur(10px)!important;
         touch-action: manipulation!important;
         will-change: box-shadow!important;
         position: relative!important;
         justify-content: center!important;
         display: inline-flex!important;
-        background-color:   light-dark(rgba(255,255,255,0.7), rgba(0, 0, 0, 0.3)) !important;
+        background-color:  transparent !important;
         transition: opacity .125s, margin-top .125s ease-in-out, height .125s ease-in-out, background-color .25s ease-in-out !important;
         /*box-shadow:  transparent 0 2px 4px,transparent 0 2px 2px -2px,rgba(0, 0, 0, 0.2)  0 0px 0 inset, inset 0 2px 4px rgba(0,0,0,0.4), 0 -1px 0px rgba(255,255,255,0.7)inset!important;*/
         animation: shadow-click .125s forwards ease !important;
@@ -639,6 +657,9 @@ tab-group[split-view-group="true"]{
         &:not([selected],[multiselected = "true"]){
           .tab-background{
             background-color: light-dark(rgba(255,255,255,0.1), rgba(0, 0, 0, 0.1)) !important;
+          }
+          .tab-content{
+            opacity: 0.5!important;
           }
         }
       }

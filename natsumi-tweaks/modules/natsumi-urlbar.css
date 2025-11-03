@@ -172,7 +172,7 @@ their author(s) have been provided above the used code.
   }
   /*Fix the moving urlbar*/
   #urlbar-container{
-    height: 32px !important;
+    height: 31px !important;
   }
   
   #urlbar #urlbar-background {
@@ -544,7 +544,7 @@ their author(s) have been provided above the used code.
       }
       
       .urlbarView-title {
-        color: white !important;
+        mix-blend-mode: light-dark(darken,lighten) !important;
       }
     }
 
@@ -573,7 +573,7 @@ their author(s) have been provided above the used code.
       }
       
       .urlbarView-title {
-        color: white !important;
+        mix-blend-mode: light-dark(darken,lighten) !important;
       }
     }
 
